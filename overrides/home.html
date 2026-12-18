@@ -1,0 +1,773 @@
+{% set seo_title = page.meta.seo_title | default(config.site_name) %}
+{% set seo_description = config.site_description %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ seo_description | e }}">
+  {% if config.site_author %}<meta name="author" content="{{ config.site_author | e }}">{% endif %}
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url | e }}">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/brand/detime-mark-light.svg'|url }}">
+  <title>{{ seo_title | e }}</title>
+
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:site_name" content="DeTime">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ seo_title | e }}">
+  <meta property="og:description" content="{{ seo_description | e }}">
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url | e }}">{% endif %}
+  <meta property="og:image" content="{{ config.site_url }}assets/brand/detime-logo-color.png">
+  <meta property="og:image:alt" content="DeTime time-series decomposition toolkit">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title | e }}">
+  <meta name="twitter:description" content="{{ seo_description | e }}">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/brand/detime-logo-color.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://systems-mechanobiology.github.io/DeTime/#website",
+        "name": "DeTime",
+        "alternateName": ["detime", "De-Time", "detime-toolkit"],
+        "url": "https://systems-mechanobiology.github.io/DeTime/",
+        "description": "DeTime documentation for Python and CLI time-series decomposition software.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://systems-mechanobiology.github.io/DeTime/#software",
+        "name": "DeTime",
+        "alternateName": ["detime", "De-Time", "detime-toolkit"],
+        "description": "Python and CLI toolkit for reproducible time-series decomposition with native C++ backed SSA, MSSA, VMD, STD, STDR, MA baseline, and Gabor clustering paths.",
+        "codeRepository": "https://github.com/systems-mechanobiology/DeTime",
+        "sameAs": [
+          "https://github.com/systems-mechanobiology/DeTime",
+          "https://pypi.org/project/detime-toolkit/"
+        ],
+        "license": "https://github.com/systems-mechanobiology/DeTime/blob/main/LICENSE",
+        "url": "https://systems-mechanobiology.github.io/DeTime/",
+        "programmingLanguage": ["Python", "C++"],
+        "applicationCategory": "Scientific software",
+        "keywords": "DeTime, time-series decomposition, Python, SSA, MSSA, VMD, STL, EMD, wavelet, native C++",
+        "author": {
+          "@type": "Person",
+          "@id": "https://zipengwu.me/#person",
+          "name": "Zipeng Wu",
+          "url": "https://zipengwu.me/",
+          "sameAs": ["https://github.com/ZipengWu365"]
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": {{ (page.canonical_url ~ "#webpage") | tojson }},
+        "url": {{ page.canonical_url | tojson }},
+        "name": {{ seo_title | tojson }},
+        "description": {{ seo_description | tojson }},
+        "isPartOf": {"@id": "https://systems-mechanobiology.github.io/DeTime/#website"},
+        "about": {"@id": "https://systems-mechanobiology.github.io/DeTime/#software"}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'stylesheets/home-portal.css'|url }}">
+  <script defer src="{{ 'javascripts/home-portal.js'|url }}"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+
+  <!-- Unified TimeInfra-style sticky top navigation -->
+  <header class="topnav">
+    <div class="wrap mast">
+      <div class="brand-cluster">
+        <a href="#top" class="wordmark" aria-label="DeTime home">
+          <img src="{{ 'assets/brand/detime-mark-light.svg'|url }}" width="34" height="34" alt="">
+          <span>DeTime</span>
+        </a>
+        <a class="ecosystem-pill" href="https://timeinfra.tech/index.html#start" target="_blank" rel="noopener noreferrer" title="Part of the TimeInfra ecosystem">
+          <span aria-hidden="true">←</span> TimeInfra
+        </a>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#start" aria-current="page">Start Here</a>
+        <a href="#explorer-3d">3D Lab</a>
+        <details class="dropdown" name="navigation">
+          <summary>Methods <span aria-hidden="true">▾</span></summary>
+          <div>
+            <a href="#method-hub" data-jump-family="core">Core Native Paths (SSA · STD · STDR · MSSA)</a>
+            <a href="#method-hub" data-jump-family="classical">Classical Seasonal-Trend (STL · MSTL)</a>
+            <a href="#method-hub" data-jump-family="adaptive">Adaptive &amp; Frequency (VMD · EMD · Wavelet)</a>
+            <a href="#method-hub" data-jump-family="neural">Neural Decomposition Blocks (16)</a>
+            <a href="methods/">Methods &amp; Chooser →</a>
+            <a href="gallery/">All 31 Method Animations →</a>
+          </div>
+        </details>
+        <details class="dropdown" name="navigation">
+          <summary>Workflows <span aria-hidden="true">▾</span></summary>
+          <div>
+            <a href="install/">Install DeTime</a>
+            <a href="quickstart/">Quickstart Guide</a>
+            <a href="tutorials/univariate/">Univariate Tutorial</a>
+            <a href="tutorials/multivariate/">Multivariate Tutorial</a>
+            <a href="tutorials/cli-and-profiling/">CLI &amp; Profiling Guide</a>
+            <a href="ml-workflows/">ML Features &amp; Forecasting</a>
+            <a href="tutorials/quant-trading/">Quant Trading Column</a>
+            <a href="tutorials/hot-trend-lab/">Hot Trend Lab</a>
+            <a href="notebook-gallery/">Notebook Gallery</a>
+          </div>
+        </details>
+        <a href="#method-hub">Method Hub</a>
+        <a href="api/">API &amp; Docs</a>
+        <a class="nav-github" href="https://github.com/systems-mechanobiology/DeTime" target="_blank" rel="noopener noreferrer" aria-label="DeTime on GitHub">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap welcome">
+    <!-- HERO: Balanced 2-Column Editorial Grid -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <div class="hero-eyebrow hero-rise" style="--delay:50ms">
+          <img class="hero-wordmark-badge" src="{{ 'assets/brand/detime-wordmark-light.svg'|url }}" alt="De-Time" width="108" height="32">
+          <span class="version-chip">v0.1.3 · Python + Native C++</span>
+        </div>
+
+        <h1 class="scanline-title hero-rise" style="--delay:120ms">
+          Decompose time series<br>into clear <em>components.</em>
+        </h1>
+
+        <p class="hero-lead hero-rise" style="--delay:190ms">
+          Pass one series or aligned multichannel data into a single Python &amp; CLI contract. Extract interpretable <strong>trend</strong>, <strong>seasonal cycles</strong>, and <strong>residuals</strong> across 31 classical, adaptive, and neural operators.
+        </p>
+
+        <form role="search" class="finder hero-rise" id="hero-search-form" style="--delay:260ms">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" name="q" id="hero-query" aria-label="Search methods, applications, or 3D cases" placeholder="Try SSA, MSSA, VMD, finance, or multivariate" maxlength="120" autocomplete="off">
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="hero-meta-row hero-rise" style="--delay:330ms">
+          <div class="jump">
+            <a href="#explorer-3d">3D Interactive Lab ↓</a>
+            <a href="#families">4 Method Families ↓</a>
+            <a href="#method-hub">31 Methods Hub ↓</a>
+          </div>
+          <button type="button" class="install-chip" id="copy-pip-hero" data-copy="pip install detime-toolkit" title="Copy pip install command">
+            <code>pip install detime-toolkit</code>
+            <span class="copy-state">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unified Architectural Motion Showcase Card (Orbital Emblem + Live Wave Contract) -->
+      <div class="hero-motion-stage hero-rise" style="--delay:220ms">
+        <div class="hero-stage-card" id="motion-stage">
+          <div class="hero-stage-bar">
+            <span class="stage-live-pill"><span class="status-dot"></span> Live decomposition contract</span>
+            <button id="pause" type="button" aria-label="Pause animations" title="Pause animations">
+              <svg width="13" height="13" aria-hidden="true" viewBox="0 0 16 16">
+                <path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span>Pause</span>
+            </button>
+          </div>
+
+          <div class="sphere detime-sphere" aria-label="Animated DeTime orbital mark">
+            <div class="motion-orbit" aria-hidden="true">
+              <span class="orbit-ring-outer"></span>
+              <span class="orbit-ring-mid"></span>
+              <span class="orbit-ring-inner"></span>
+              <span class="orbit-core"></span>
+              <span class="orbit-pulse"></span>
+            </div>
+          </div>
+
+          <div class="decomp-motion" id="hero-waves" aria-label="Live signal decomposition preview">
+            <div class="decomp-motion-head">
+              <span>Signal flow</span>
+              <code>y(t) = T(t) + S(t) + R(t)</code>
+            </div>
+            <div class="motion-waves">
+              <div class="motion-wave observed"><strong>Observed</strong><i></i></div>
+              <div class="motion-wave trend"><strong>Trend</strong><i></i></div>
+              <div class="motion-wave seasonal"><strong>Seasonal</strong><i></i></div>
+              <div class="motion-wave residual"><strong>Residual</strong><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: START HERE -->
+    <section id="start" class="section-block">
+      <div class="band">
+        <div class="band-title">
+          <span class="section-index">01 · Start Here</span>
+          <h2>Understand decomposition in 30 seconds</h2>
+          <p>Split one tangled measurement stream into readable, reusable components before modeling or alerting.</p>
+        </div>
+        <a href="quickstart/">Full Quickstart →</a>
+      </div>
+      <div class="concepts">
+        <details name="intro" open>
+          <summary>
+            What Each Component Means
+            <small>Observed = Trend + Seasonal + Residual</small>
+          </summary>
+          <div>
+            <svg viewBox="0 0 320 82" aria-label="Observed curve separated into smooth trend, repeating seasonal wave, and sharp residual spikes" role="img">
+              <path d="M6 26 L22 14 L38 28 L54 11 L70 25 L86 9 L102 22 L118 6 L134 21 L150 8" fill="none" stroke="#050816" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="157" y="22" font-weight="700" fill="#475569">=</text>
+              <path d="M174 28 C192 24, 210 19, 228 11" fill="none" stroke="#1F4FFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M236 20 Q243 6 250 20 T264 20 T278 20" fill="none" stroke="#097969" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M286 20 L292 22 L297 18 L302 8 L307 22 L314 19" fill="none" stroke="#C45A16" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="8" y="49" fill="#050816" font-weight="600">Observed y(t)</text>
+              <text x="174" y="49" fill="#1F4FFF" font-weight="600">Trend</text>
+              <text x="235" y="49" fill="#097969" font-weight="600">Season</text>
+              <text x="285" y="49" fill="#C45A16" font-weight="600">Resid</text>
+              <text x="8" y="69" fill="#505d76" font-size="10.5">Raw messy measurements</text>
+              <text x="174" y="69" fill="#505d76" font-size="10.5">Direction · Rhythm · Shocks</text>
+            </svg>
+            <p><strong>Trend</strong> tracks slow long-term direction. <strong>Seasonal</strong> isolates repeating daily, weekly, or yearly rhythms. <strong>Residual</strong> exposes unexpected spikes and noise.</p>
+            <p><a href="#explorer-3d">Inspect all three in 3D below →</a></p>
+          </div>
+        </details>
+
+        <details name="intro">
+          <summary>
+            Why One Software Contract
+            <small>Input → Config → decompose() → DecompResult</small>
+          </summary>
+          <div>
+            <b>Zero glue code when switching methods</b>
+            <p>STL (statsmodels), EMD (PyEMD), Wavelets (PyWavelets), and SSA normally expose incompatible APIs and return arrays.</p>
+            <b>Unified Python &amp; CLI outputs</b>
+            <p>DeTime wraps all 31 operators behind one <code>DecompositionConfig(method, params)</code> and always returns <code>.trend</code>, <code>.season</code>, <code>.residual</code>, <code>.components</code>, and <code>.meta</code>.</p>
+            <p><a href="config-reference/">Inspect Config Reference →</a></p>
+          </div>
+        </details>
+
+        <details name="intro">
+          <summary>
+            Avoid Data Leakage Before ML
+            <small>History-only prefix fits · walk-forward safe</small>
+          </summary>
+          <div>
+            <b>Never smooth across future timestamps</b>
+            <p>Decomposing a full dataset before splitting train and test leaks future turning points back into past trend features.</p>
+            <b>Split → fit prefix → evaluate</b>
+            <p>DeTime supports explicit <code>fit_scope="prefix"</code> and structured JSON metadata so notebooks, CLI scripts, and ML pipelines stay strictly leak-free.</p>
+            <p><a href="ml-workflows/">Open ML &amp; Forecasting Workflows →</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE 3D DECOMPOSITION LAB -->
+    <section id="explorer-3d" class="section-block lab3d-section">
+      <div class="band">
+        <div class="band-title">
+          <span class="section-index">02 · Interactive 3D Lab</span>
+          <h2>See how DeTime splits a signal in 3D</h2>
+          <p>Select a real-world case, switch between <strong>Depth Prism</strong> and <strong>Vertical Stack</strong> layouts, drag to orbit, or click any layer to learn what it represents.</p>
+        </div>
+        <a href="gallery/">All 31 four-step GIF animations →</a>
+      </div>
+
+      <div class="lab3d-shell">
+        <div class="lab3d-casebar" role="tablist" aria-label="Select a real-world time-series case">
+          <button type="button" class="case-tab" role="tab" aria-selected="true" data-case="retail">
+            <span class="case-dot" style="--c:#1F4FFF"></span>
+            <span>
+              <strong>Retail &amp; Demand Pulse</strong>
+              <small>Growth + Holiday Cycle + Promo Spike</small>
+            </span>
+          </button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="grid">
+            <span class="case-dot" style="--c:#097969"></span>
+            <span>
+              <strong>Smart Grid Electricity</strong>
+              <small>Drift + 24h Daily + 7d Weekly + Surge</small>
+            </span>
+          </button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="quant">
+            <span class="case-dot" style="--c:#7644A8"></span>
+            <span>
+              <strong>Quant Market Regime</strong>
+              <small>Macro Trend + Swing Cycle + Flash Dip</small>
+            </span>
+          </button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="wearable">
+            <span class="case-dot" style="--c:#C45A16"></span>
+            <span>
+              <strong>Wearable Wrist IMU</strong>
+              <small>3-Axis Multivariate Shared Gait (MSSA)</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="lab3d-grid">
+          <div class="lab3d-stage-card">
+            <div class="stage-toolbar">
+              <div class="toolbar-group">
+                <span class="toolbar-label">Method</span>
+                <div class="method-pills" role="group" aria-label="Select DeTime method" id="lab-methods">
+                  <button type="button" data-method="SSA" aria-pressed="true">SSA</button>
+                  <button type="button" data-method="STD" aria-pressed="false">STD</button>
+                  <button type="button" data-method="STL" aria-pressed="false">STL</button>
+                  <button type="button" data-method="VMD" aria-pressed="false">VMD</button>
+                  <button type="button" data-method="MSSA" aria-pressed="false">MSSA</button>
+                </div>
+              </div>
+
+              <div class="toolbar-group toolbar-right">
+                <div class="order" role="group" aria-label="3D split layout mode" id="layout-modes">
+                  <button type="button" data-layout="prism" aria-pressed="true" title="Depth-layered glass prism (best for 3D intuition)">Depth Prism</button>
+                  <button type="button" data-layout="cascade" aria-pressed="false" title="Vertical 3D staircase (zero curve overlap)">Vertical Stack</button>
+                  <button type="button" data-layout="overlay" aria-pressed="false" title="Collapse layers to verify exact additive sum">2D Sum Check</button>
+                </div>
+                <button type="button" class="ink-btn compact-btn" id="btn-animate-split" title="Animate separating and recombining layers">
+                  <span aria-hidden="true">✦</span> Split / Merge
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas3d" aria-label="Interactive 3D layered time-series decomposition visualization"></canvas>
+
+              <div class="canvas-hud-top" id="canvas-hud-top">
+                <span class="hud-method-tag" id="hud-method-tag">SSA · Depth Prism</span>
+                <span class="hud-closure-tag" id="hud-closure-tag">✓ Exact sum closure</span>
+              </div>
+
+              <div class="canvas-hint" id="canvas-hint">
+                Drag to orbit · Ctrl+Scroll to zoom · Hover to slice time · Click plane to inspect
+              </div>
+
+              <div class="canvas-zoom-tools" aria-label="Playback and camera controls">
+                <button type="button" id="btn-play-slice" aria-pressed="false" title="Animate time slice across series">▶ Scrub</button>
+                <button type="button" id="btn-auto-orbit" aria-pressed="false" title="Toggle gentle 3D rotation">Orbit</button>
+                <button type="button" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                <button type="button" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                <button type="button" id="btn-reset-cam" title="Reset 3D view" aria-label="Reset 3D view">↺</button>
+              </div>
+            </div>
+
+            <div class="equation-bar" id="equation-bar" aria-live="polite"></div>
+
+            <div class="lab3d-sliders">
+              <label>
+                <span class="slider-label"><span>Layer Separation</span><output id="out-explode">100%</output></span>
+                <input type="range" id="ctrl-explode" min="0" max="100" value="100">
+              </label>
+              <label>
+                <span class="slider-label"><span>Time Slice (t)</span><output id="out-slice">t = 48</output></span>
+                <input type="range" id="ctrl-slice" min="0" max="95" value="48">
+              </label>
+              <label>
+                <span class="slider-label"><span id="lbl-period">Cycle Period</span><output id="out-period">12</output></span>
+                <input type="range" id="ctrl-period" min="6" max="28" value="12">
+              </label>
+              <label>
+                <span class="slider-label"><span>Noise &amp; Shock</span><output id="out-noise">1.0×</output></span>
+                <input type="range" id="ctrl-noise" min="0" max="25" value="10">
+              </label>
+            </div>
+          </div>
+
+          <aside class="lab3d-inspector" aria-label="Layer breakdown, plain-language guide, and runnable code">
+            <div class="inspector-card">
+              <div class="inspector-card-head">
+                <span class="eyebrow">Decomposed Parts</span>
+                <button type="button" class="text-btn compact-link" id="btn-show-all-layers">Show all</button>
+              </div>
+              <div class="layer-list" id="layer-pills" role="group" aria-label="Select or toggle decomposed layers"></div>
+            </div>
+
+            <div class="part-card" id="part-card"></div>
+
+            <div class="live-code-box">
+              <div class="live-code-head">
+                <div class="order" role="group" aria-label="Code language">
+                  <button type="button" data-code-tab="python" aria-pressed="true">Python API</button>
+                  <button type="button" data-code-tab="cli" aria-pressed="false">CLI</button>
+                </div>
+                <button type="button" class="copy-mini-btn" id="btn-copy-lab-code">Copy code</button>
+              </div>
+              <pre><code id="lab-code-snippet"></code></pre>
+              <div class="code-rationale" id="case-takeaway"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: EXPLORE BY METHOD FAMILY -->
+    <section id="families" class="section-block">
+      <div class="band">
+        <div class="band-title">
+          <span class="section-index">03 · Method Families</span>
+          <h2>Explore by decomposition family</h2>
+          <p>Start with the four maintained native paths, or filter into classical wrappers, adaptive modes, and neural heads.</p>
+        </div>
+        <a href="methods/">Methods &amp; Decision Chooser →</a>
+      </div>
+
+      <div class="task-grid family-grid">
+        <a href="#method-hub" class="path-card family-core" data-jump-family="core">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 26 C18 22, 34 18, 52 14 C68 10, 82 7, 96 4"/>
+              <path opacity=".45" stroke-dasharray="3 3" d="M2 18 Q10 6 18 18 T34 18 T50 18 T66 18 T82 18 T96 18"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Core Native Paths</h3>
+          <p>C++-accelerated default paths for accurate univariate, fast periodic, and aligned multichannel signals.</p>
+          <small>4 methods · SSA · STD · STDR · MSSA</small>
+        </a>
+
+        <a href="#method-hub" class="path-card family-classical" data-jump-family="classical">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 23 Q12 7 22 23 T42 21 T62 19 T82 16 L96 11"/>
+              <path opacity=".45" d="M2 30 L96 17"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Classical Seasonal-Trend</h3>
+          <p>Standard LOESS and moving-average baselines for single, multiple, or outlier-prone seasonal periods.</p>
+          <small>4 methods · STL · MSTL · ROBUST_STL · MA</small>
+        </a>
+
+        <a href="#method-hub" class="path-card family-adaptive" data-jump-family="adaptive">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 17 C8 4, 14 30, 22 17 C30 6, 38 28, 48 17 C58 9, 68 25, 78 17 C86 12, 92 22, 96 17"/>
+              <path opacity=".32" d="M2 27 C24 23, 54 19, 96 11"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Adaptive &amp; Frequency</h3>
+          <p>Band-limited variational modes, data-driven IMFs, and wavelets for nonlinear, drifting frequencies.</p>
+          <small>7 methods · VMD · EMD · CEEMDAN · WAVELET</small>
+        </a>
+
+        <a href="#method-hub" class="path-card family-neural" data-jump-family="neural">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="7" width="18" height="20" rx="4" opacity=".22" fill="currentColor" stroke="none"/>
+              <rect x="40" y="7" width="18" height="20" rx="4" opacity=".22" fill="currentColor" stroke="none"/>
+              <rect x="74" y="7" width="18" height="20" rx="4" opacity=".22" fill="currentColor" stroke="none"/>
+              <path d="M4 21 H24 L36 12 H60 L72 22 H94"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Neural Decomposition Blocks</h3>
+          <p>Standalone operators mirroring modern deep forecasting decomposition heads for clean ablations.</p>
+          <small>16 blocks · DLINEAR · AUTOFORMER · NBEATS</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 04: EXPLORE BY REAL-WORLD APPLICATION -->
+    <section id="applications" class="section-block">
+      <div class="band">
+        <div class="band-title">
+          <span class="section-index">04 · Real-World Applications</span>
+          <h2>Explore by domain workflow</h2>
+          <p>Inspect interactive 3D cases directly or jump into DeTime's executed notebook tutorials and research guides.</p>
+        </div>
+        <a href="notebook-gallery/">Open Notebook Gallery →</a>
+      </div>
+
+      <div class="app-grid">
+        <a href="tutorials/quant-trading/" class="path-card app-finance">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 28L14 21 24 25 31 12 41 17 49 15 59 24 70 9 80 17 94 3"/>
+              <path opacity=".35" d="M14 13V29M31 5V18M49 9V21M70 3V17M80 11V24"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Quant Trading Column</h3>
+          <p>Separate macro trends from swing cycles and shock residuals across 11 notebooks.</p>
+          <small>11 Notebooks · SSA · STDR</small>
+        </a>
+
+        <a href="tutorials/hot-trend-lab/" class="path-card app-trends">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 26L14 20 26 23 38 14 50 18 62 9 74 13 86 5 95 8"/>
+              <circle cx="62" cy="9" r="4" fill="white"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Hot Trend Lab</h3>
+          <p>Isolate viral spikes from sustained growth in arXiv, GitHub, and public pulse data.</p>
+          <small>7 Case Notebooks · Hype Decay</small>
+        </a>
+
+        <a href="tutorials/univariate/" class="path-card app-energy">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 28H13L20 17 26 23 34 7 44 9 52 21 60 13 68 28H94"/>
+              <path opacity=".4" d="M2 29Q44 -14 93 28"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Univariate Workflows</h3>
+          <p>End-to-end single-series walkthrough from CSV ingestion to plotted components.</p>
+          <small>SSA · STD · MSTL · VMD</small>
+        </a>
+
+        <a href="tutorials/multivariate/" class="path-card app-wearables">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18H20L28 12 34 23 43 3 52 30 60 14 68 18H93"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>Multivariate Panels</h3>
+          <p>Extract shared cadence and trend structure across aligned multichannel streams.</p>
+          <small>MSSA · MVMD · 2D Panels</small>
+        </a>
+
+        <a href="ml-workflows/" class="path-card app-ml">
+          <div>
+            <svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 24L18 18 34 22 50 12 62 15"/>
+              <path stroke-dasharray="3 4" d="M62 15L74 10 85 13 95 5"/>
+              <path opacity=".15" fill="currentColor" d="M62 15L74 7 85 8 95 2V14L85 20 74 18Z"/>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>ML Forecasting</h3>
+          <p>Build history-only trend features on held-out origins with zero leakage.</p>
+          <small>fit_scope="prefix" · Walk-Forward</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 05: METHOD & OPERATOR HUB -->
+    <section id="method-hub" class="section-block hub-section">
+      <div class="hub-head">
+        <div class="band-title">
+          <span class="section-index">05 · Method &amp; Operator Hub</span>
+          <h2>Browse &amp; compare all 31 <em>methods</em></h2>
+          <p class="hub-sub">Unified TimeInfra catalog layout. Filter by input shape or backend, check up to 4 methods to compare contracts side-by-side, or inspect directly in the 3D Lab.</p>
+        </div>
+        <form class="finder" id="hub-search-form" role="search">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="hub-query" placeholder="Filter 31 methods (e.g. SSA, wavelet, outlier)" aria-label="Filter DeTime methods">
+          <button type="submit">Filter</button>
+        </form>
+      </div>
+
+      <nav class="model-searches" aria-label="Quick filters">
+        <span>Quick picks</span>
+        <button type="button" class="quick-filter-link" data-quick-q="SSA">SSA</button>
+        <button type="button" class="quick-filter-link" data-quick-q="MSSA">MSSA</button>
+        <button type="button" class="quick-filter-link" data-quick-q="VMD">VMD</button>
+        <button type="button" class="quick-filter-link" data-quick-q="STL">STL / MSTL</button>
+        <button type="button" class="quick-filter-link" data-quick-filter="native">Native C++ (7)</button>
+        <button type="button" class="quick-filter-link" data-quick-filter="multivariate">Multivariate &amp; Channelwise (5)</button>
+      </nav>
+
+      <div class="types" id="hub-tabs" role="group" aria-label="Method family filter">
+        <button type="button" data-family="all" aria-pressed="true">All Methods <span id="cnt-all">31</span></button>
+        <button type="button" data-family="core" aria-pressed="false">Core Maintained <span id="cnt-core">4</span></button>
+        <button type="button" data-family="classical" aria-pressed="false">Classical Seasonal-Trend <span id="cnt-classical">4</span></button>
+        <button type="button" data-family="adaptive" aria-pressed="false">Adaptive &amp; Frequency <span id="cnt-adaptive">7</span></button>
+        <button type="button" data-family="neural" aria-pressed="false">Neural Blocks <span id="cnt-neural">16</span></button>
+      </div>
+
+      <div class="hub-controls">
+        <div class="filters">
+          <label>Input
+            <select id="filter-input">
+              <option value="all">All inputs</option>
+              <option value="univariate">Univariate (1D)</option>
+              <option value="multi-any">Multivariate &amp; Channelwise (2D)</option>
+              <option value="multivariate">Multivariate only (shared 2D)</option>
+              <option value="channelwise">Channelwise only (1D / 2D)</option>
+            </select>
+          </label>
+          <label>Backend
+            <select id="filter-backend">
+              <option value="all">All backends</option>
+              <option value="native-backed">Native C++ backed</option>
+              <option value="wrapper">Wrapper / Optional</option>
+              <option value="python">Pure Python</option>
+            </select>
+          </label>
+          <label>Maturity
+            <select id="filter-maturity">
+              <option value="all">All tiers</option>
+              <option value="maintained">Maintained core</option>
+              <option value="stable">Stable integration</option>
+              <option value="experimental">Experimental</option>
+            </select>
+          </label>
+          <button type="button" id="hub-reset" class="text-btn" hidden>Reset filters</button>
+        </div>
+        <div class="order" role="group" aria-label="Sort order">
+          <button type="button" data-sort="tier" aria-pressed="true">Recommended First</button>
+          <button type="button" data-sort="alpha" aria-pressed="false">A → Z</button>
+        </div>
+      </div>
+
+      <div id="model-intro">
+        <span id="hub-status" role="status">Showing 31 of 31 methods</span>
+        <button type="button" class="text-btn" id="btn-compare-core">Compare core 4 (SSA, STD, STDR, MSSA) →</button>
+      </div>
+
+      <div id="comparison" tabindex="-1" hidden></div>
+      <div class="records" id="method-list"></div>
+
+      <div class="tray" id="compare-tray" hidden>
+        <span id="trayCount">0 selected for comparison</span>
+        <button type="button" id="btn-clear-compare">Clear</button>
+        <button type="button" id="btn-open-compare" class="ink-btn">Compare selected</button>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PRACTICAL QUICKSTART & WORKFLOW GUIDES -->
+    <section id="quickstart" class="section-block">
+      <div class="band">
+        <div class="band-title">
+          <span class="section-index">06 · Practical Quickstart</span>
+          <h2>Go from zero to components in 60 seconds</h2>
+          <p>Install once, explore animations or research guides, and run the exact same contract in Python or the CLI.</p>
+        </div>
+        <a href="api/">Full API reference →</a>
+      </div>
+
+      <div class="practical">
+        <a href="quickstart/">
+          <h3>60-Second Quickstart →</h3>
+          <p><strong>Run your first decomposition.</strong> Install <code>detime-toolkit</code>, pass a NumPy array into <code>decompose()</code>, and inspect trend, season, and metadata.</p>
+        </a>
+        <a href="gallery/">
+          <h3>31 Method Animations →</h3>
+          <p><strong>Watch every operator step by step.</strong> Four-step visual walkthroughs, parameter semantics, and source arrays for all 31 registered methods.</p>
+        </a>
+        <a href="tutorials/cli-and-profiling/">
+          <h3>CLI &amp; Machine Schemas →</h3>
+          <p><strong>Automate without notebooks.</strong> Run <code>detime run</code> on CSV columns, query <code>detime recommend</code>, and export JSON schemas.</p>
+        </a>
+        <a href="comparisons/">
+          <h3>Compare &amp; Reproducibility →</h3>
+          <p><strong>Honest scope boundaries.</strong> Know when DeTime adds value versus calling statsmodels, PyEMD, or PyWavelets directly.</p>
+        </a>
+      </div>
+
+      <div class="quickstart-panel">
+        <div class="qs-head">
+          <div>
+            <div class="eyebrow">Copy &amp; Run Recipe</div>
+            <h3>One contract from install to multivariate panels</h3>
+          </div>
+          <div class="order" role="group" aria-label="Quickstart recipe tabs" id="qs-tabs">
+            <button type="button" data-qs="install" aria-pressed="true">1. Install</button>
+            <button type="button" data-qs="univariate" aria-pressed="false">2. Univariate (SSA)</button>
+            <button type="button" data-qs="multivariate" aria-pressed="false">3. Multivariate (MSSA)</button>
+            <button type="button" data-qs="cli" aria-pressed="false">4. CLI Run</button>
+          </div>
+        </div>
+        <div class="qs-body">
+          <div class="qs-code-wrap">
+            <button type="button" class="copy-mini-btn" id="btn-copy-qs">Copy</button>
+            <pre><code id="qs-code"></code></pre>
+          </div>
+          <div class="qs-explain" id="qs-explain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Links & TimeInfra Affiliated Index -->
+    <div class="end-links">
+      <a href="https://timeinfra.tech/index.html#start" target="_blank" rel="noopener noreferrer">← Back to TimeInfra Portal</a>
+      <a href="research/python-decomposition-tools/">Choosing Python Decomposition Tools →</a>
+      <a href="research/decomposition-landscape-2026/">Decomposition Research in 2026 →</a>
+      <a href="method-references/">Method References →</a>
+      <a href="citation/">Cite DeTime →</a>
+    </div>
+
+    <div class="about">
+      <details id="people">
+        <summary>Contributors &amp; Maintainers</summary>
+        <ul>
+          <li><a href="https://github.com/ZipengWu365" target="_blank" rel="noopener noreferrer">Zipeng Wu</a> created DeTime and leads the TimeInfra open research platform (<a href="https://zipengwu.me/" target="_blank" rel="noopener noreferrer">research homepage ↗</a>).</li>
+          <li><a href="https://github.com/Jackson-jjc" target="_blank" rel="noopener noreferrer">Jiajun Chen</a> designs TimeInfra's interface, visual architecture, and user interactions.</li>
+          <li>Distributed on <a href="https://pypi.org/project/detime-toolkit/" target="_blank" rel="noopener noreferrer">PyPI (<code>detime-toolkit</code>)</a> under BSD-3-Clause license.</li>
+        </ul>
+      </details>
+
+      <details id="affiliated" open>
+        <summary>Affiliated TimeInfra Open Projects</summary>
+        <ul>
+          <li>
+            <a href="https://timeinfra.tech/index.html#start" target="_blank" rel="noopener noreferrer">TimeInfra Main Portal ↗</a>
+            <span class="aff-note">Tasks, datasets, foundation models &amp; benchmarks</span>
+          </li>
+          <li>
+            <a href="method-matrix/">DeTime Method Matrix →</a>
+            <a class="github-star" href="https://github.com/systems-mechanobiology/DeTime" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+              Star on GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/ZipengWu365/TSDecompose-Benchmark" target="_blank" rel="noopener noreferrer">TSDecompose Benchmark ↗</a>
+            <a class="github-star" href="https://github.com/ZipengWu365/TSDecompose-Benchmark" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+              Star on GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://timeinfra.tech/echotime/" target="_blank" rel="noopener noreferrer">EchoTime Similarity Search ↗</a>
+            <a class="github-star" href="https://github.com/ZipengWu365/EchoTime" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+              Star on GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://timeinfra.tech/explore.html#forecast" target="_blank" rel="noopener noreferrer">ZipTime Forecast Playground ↗</a>
+            <a class="github-star" href="https://github.com/ZipengWu365/ZipTime" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+              Star on GitHub ↗
+            </a>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <footer class="wrap utility">
+    <a href="install/">Install</a>
+    <a href="api/">API Overview</a>
+    <a href="config-reference/">Config Reference</a>
+    <a href="method-matrix/">Method Matrix</a>
+    <a href="reproducibility/">Reproducibility</a>
+    <a href="citation/">Citation</a>
+    <a href="https://github.com/systems-mechanobiology/DeTime/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">BSD-3-Clause License</a>
+  </footer>
+</body>
+</html>
+<!--
+MkDocs version : {{ mkdocs_version }}
+Build Date UTC : {{ build_date_utc }}
+-->
