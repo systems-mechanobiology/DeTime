@@ -1,5 +1,6 @@
 ---
 seo_title: DeTime | Time-Series Decomposition in Python
+template: home.html
 ---
 
 # DeTime: Time-Series Decomposition in Python
